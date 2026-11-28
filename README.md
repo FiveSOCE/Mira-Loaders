@@ -4,14 +4,14 @@ Paid physical full-column chunk loaders for the Mira Paper server suite.
 
 MiraLoaders provides an admin-issued Beacon item that, once placed and fueled, keeps its **entire containing chunk column** active from the world's minimum build height to maximum build height. It does this without synthetic or fake players.
 
-## Version-specific JAR downloads
+## Downloads and compatibility
 
-| Paper server | Java | JAR name | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | Java 17 | `MiraLoaders_1.18.2.jar` | [Download legacy JAR](https://github.com/FiveSOCE/Mira-Loaders/releases/download/dev-1.18.2/MiraLoaders_1.18.2.jar) |
-| **1.21.11–26.2** | Java 21 baseline, Java 25 for Paper 26.2 | `MiraLoaders_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Loaders/releases/download/compat-modern-1.21.11-26.2/MiraLoaders_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraLoaders_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Loaders/releases/download/dev-1.18.2/MiraLoaders_1.18.2.jar) |
+| **Paper 1.21.11–26.2 / modern target** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraLoaders_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Loaders/releases/download/compat-modern-1.21.11-26.2/MiraLoaders_1.21.11-26.2.jar) |
 
-Both GitHub CI builds succeeded and the named release assets were verified. Compatibility with **1.19–1.21.10** is not yet certified, nor is full gameplay equivalence on 1.18.2. Do not install both variants simultaneously.
+Install only one versioned JAR. A successful compilation is not a guarantee of in-game feature compatibility.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Loaders/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Loaders) · [All releases](https://github.com/FiveSOCE/Mira-Loaders/releases)
 
