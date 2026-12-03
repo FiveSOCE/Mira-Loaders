@@ -13,7 +13,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
 
-public final class MiraLoadersPlugin extends JavaPlugin {
+public class MiraLoadersPlugin extends JavaPlugin {
     private Economy economy;
     private LoaderService loaderService;
     private LoaderGui loaderGui;
@@ -25,7 +25,7 @@ public final class MiraLoadersPlugin extends JavaPlugin {
 
         RegisteredServiceProvider<Economy> registration = getServer().getServicesManager().getRegistration(Economy.class);
         if (registration == null || registration.getProvider() == null) {
-            getLogger().severe("No Vault economy provider is available. Disabling MiraLoaders.");
+            getLogger().severe("No Vault economy provider is available. Disabling ValkyriaLoaders.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -41,9 +41,9 @@ public final class MiraLoadersPlugin extends JavaPlugin {
         loaderService.load();
 
         LoaderCommand command = new LoaderCommand(this, loaderService);
-        PluginCommand pluginCommand = getCommand("miraloader");
+        PluginCommand pluginCommand = getCommand("valkyrialoader");
         if (pluginCommand == null) {
-            throw new IllegalStateException("miraloader command missing from plugin.yml");
+            throw new IllegalStateException("valkyrialoader command missing from plugin.yml");
         }
         pluginCommand.setExecutor(command);
         pluginCommand.setTabCompleter(command);
@@ -58,7 +58,7 @@ public final class MiraLoadersPlugin extends JavaPlugin {
             loaderGui.refreshOpenGuis();
         }, 20L, 20L);
 
-        getLogger().info("MiraLoaders v" + getPluginMeta().getVersion() + " enabled with "
+        getLogger().info("ValkyriaLoaders v" + getPluginMeta().getVersion() + " enabled with "
                 + loaderService.loaderCount() + " tracked loader(s). Full chunk-column simulation is enabled; no fake players are used.");
     }
 
@@ -80,7 +80,7 @@ public final class MiraLoadersPlugin extends JavaPlugin {
     }
 
     public String loaderItemName() {
-        return color(getConfig().getString("loader.item-name", "&b&lMira Chunk Loader"));
+        return color(getConfig().getString("loader.item-name", "&b&lValkyria Chunk Loader"));
     }
 
     public List<String> loaderItemLore() {
@@ -88,7 +88,7 @@ public final class MiraLoadersPlugin extends JavaPlugin {
     }
 
     public String prefix() {
-        return color(getConfig().getString("messages.prefix", "&5&lMira &8>> &r"));
+        return color(getConfig().getString("messages.prefix", "&5&lValkyria &8>> &r"));
     }
 
     public void send(org.bukkit.command.CommandSender sender, String message) {

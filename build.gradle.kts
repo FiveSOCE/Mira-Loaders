@@ -2,8 +2,8 @@ plugins {
     java
 }
 
-group = "com.mira"
-version = "0.2.3"
+group = "com.valkyria"
+version = "0.2.4"
 
 repositories {
     mavenCentral()
@@ -32,5 +32,5 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.jar {
-    archiveFileName.set("MiraLoaders_1.21.11-26.2.jar")
+    archiveFileName.set("ValkyriaLoaders_1.21.11-26.3.jar")
 }

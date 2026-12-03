@@ -32,7 +32,7 @@ public final class LoaderGui implements Listener {
 
     public void open(Player player, LoaderRecord record) {
         LoaderHolder holder = new LoaderHolder(record.id());
-        Inventory inventory = Bukkit.createInventory(holder, 27, plugin.color("&8Mira Chunk Loader"));
+        Inventory inventory = Bukkit.createInventory(holder, 27, plugin.color("&8Valkyria Chunk Loader"));
         holder.inventory = inventory;
         render(inventory, record, player);
         open.put(player.getUniqueId(), record.id());

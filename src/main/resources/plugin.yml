@@ -1,20 +1,21 @@
-name: MiraLoaders
-version: 0.2.3
-main: com.mira.loaders.MiraLoadersPlugin
+name: ValkyriaLoaders
+version: 0.2.4
+main: com.valkyria.loaders.ValkyriaLoadersPlugin
+provides: [MiraLoaders]
 api-version: '1.21'
 authors: [FiveS]
-description: Paid physical full-column chunk loaders for the Mira plugin ecosystem.
+description: Paid physical full-column chunk loaders for the Valkyria plugin ecosystem.
 depend: [Vault]
-softdepend: [MiraSpawners]
+softdepend: [ValkyriaSpawners]
 
 commands:
-  miraloader:
-    description: MiraLoaders administration.
-    usage: /miraloader <give|reload> [player] [amount]
-    aliases: [mloader, loaders]
-    permission: miraloaders.admin
+  valkyrialoader:
+    description: ValkyriaLoaders administration.
+    usage: /valkyrialoader <give|reload> [player] [amount]
+    aliases: [miraloader, mloader, loaders, vloader]
+    permission: valkyrialoaders.admin
 
 permissions:
-  miraloaders.admin:
-    description: Allows MiraLoaders administration and owner bypass.
+  valkyrialoaders.admin:
+    description: Allows ValkyriaLoaders administration and owner bypass.
     default: op

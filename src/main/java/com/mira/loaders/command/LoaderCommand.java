@@ -27,7 +27,7 @@ public final class LoaderCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if (!sender.hasPermission("miraloaders.admin")) {
+        if (!sender.hasPermission("valkyrialoaders.admin")) {
             plugin.send(sender, "&cYou do not have permission to use this command.");
             return true;
         }
@@ -40,7 +40,7 @@ public final class LoaderCommand implements CommandExecutor, TabCompleter {
 
         if (args[0].equalsIgnoreCase("reload")) {
             plugin.reloadConfig();
-            plugin.send(sender, "&aMiraLoaders configuration reloaded.");
+            plugin.send(sender, "&aValkyriaLoaders configuration reloaded.");
             return true;
         }
 
@@ -76,8 +76,8 @@ public final class LoaderCommand implements CommandExecutor, TabCompleter {
                 remaining -= stackSize;
             }
 
-            plugin.send(sender, "&aGave &f" + amount + " &aMira Chunk Loader(s) to &f" + target.getName() + "&a.");
-            if (!sender.equals(target)) plugin.send(target, "&aYou received &f" + amount + " &aMira Chunk Loader(s).");
+            plugin.send(sender, "&aGave &f" + amount + " &aValkyria Chunk Loader(s) to &f" + target.getName() + "&a.");
+            if (!sender.equals(target)) plugin.send(target, "&aYou received &f" + amount + " &aValkyria Chunk Loader(s).");
             return true;
         }
 
@@ -87,7 +87,7 @@ public final class LoaderCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (!sender.hasPermission("miraloaders.admin")) return List.of();
+        if (!sender.hasPermission("valkyrialoaders.admin")) return List.of();
         if (args.length == 1) return filter(List.of("give", "reload", "help"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) {
             return filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[1]);

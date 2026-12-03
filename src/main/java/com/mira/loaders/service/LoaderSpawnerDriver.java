@@ -41,7 +41,7 @@ public final class LoaderSpawnerDriver {
 
     private static final int VANILLA_DEFAULT_MAX_NEARBY = 6;
     private static final int VANILLA_DEFAULT_REQUIRED_RANGE = 16;
-    private static final NamespacedKey MIRA_MANAGED_SPAWNER = NamespacedKey.fromString("miraspawners:managed_spawner");
+    private static final NamespacedKey MIRA_MANAGED_SPAWNER = NamespacedKey.fromString("valkyriaspawners:managed_spawner");
 
     private final MiraLoadersPlugin plugin;
     private final Random random = new Random();
@@ -55,11 +55,11 @@ public final class LoaderSpawnerDriver {
 
     public LoaderSpawnerDriver(MiraLoadersPlugin plugin) {
         this.plugin = plugin;
-        this.markerKey = new NamespacedKey(plugin, SOURCE_MARKER);
-        this.worldKey = new NamespacedKey(plugin, SOURCE_WORLD);
-        this.xKey = new NamespacedKey(plugin, SOURCE_X);
-        this.yKey = new NamespacedKey(plugin, SOURCE_Y);
-        this.zKey = new NamespacedKey(plugin, SOURCE_Z);
+        this.markerKey = new NamespacedKey("miraloaders", SOURCE_MARKER);
+        this.worldKey = new NamespacedKey("miraloaders", SOURCE_WORLD);
+        this.xKey = new NamespacedKey("miraloaders", SOURCE_X);
+        this.yKey = new NamespacedKey("miraloaders", SOURCE_Y);
+        this.zKey = new NamespacedKey("miraloaders", SOURCE_Z);
     }
 
     /** Repairs block-state damage left by the v0.2.1/v0.2.2 suppression approach. */

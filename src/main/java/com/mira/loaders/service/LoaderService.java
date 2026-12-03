@@ -126,7 +126,7 @@ public final class LoaderService {
     }
 
     public boolean canRemove(Player player, LoaderRecord record) {
-        return record.owner().equals(player.getUniqueId()) || player.hasPermission("miraloaders.admin");
+        return record.owner().equals(player.getUniqueId()) || player.hasPermission("valkyrialoaders.admin");
     }
 
     public boolean depositHour(Player player, LoaderRecord record) {

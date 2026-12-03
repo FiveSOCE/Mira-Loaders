@@ -40,7 +40,7 @@ public final class LoaderListener implements Listener {
 
         if (plugin.onePerChunk() && service.chunkAlreadyHasLoader(block.getWorld(), block.getChunk().getX(), block.getChunk().getZ())) {
             event.setCancelled(true);
-            plugin.send(event.getPlayer(), "&cThere is already a Mira Chunk Loader in this chunk.");
+            plugin.send(event.getPlayer(), "&cThere is already a Valkyria Chunk Loader in this chunk.");
             return;
         }
 
@@ -69,7 +69,7 @@ public final class LoaderListener implements Listener {
         if (record == null) return;
 
         event.setCancelled(true);
-        plugin.send(event.getPlayer(), "&cMira Chunk Loaders must be removed through their right-click menu.");
+        plugin.send(event.getPlayer(), "&cValkyria Chunk Loaders must be removed through their right-click menu.");
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

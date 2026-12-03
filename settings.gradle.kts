@@ -1,1 +1,1 @@
-rootProject.name = "MiraLoaders"
+rootProject.name = "ValkyriaLoaders"

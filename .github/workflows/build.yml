@@ -23,7 +23,7 @@ jobs:
           gradle-version: '8.10'
       - run: gradle clean compileJava -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
 
-  compatibility-26-2:
+  compatibility-26-3:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,10 +34,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.1.0'
-      - run: gradle clean compileJava -PpaperApiVersion=26.2.build.121-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
+      - run: gradle clean compileJava -PpaperApiVersion=26.3.build.264-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
 
   build:
-    needs: [compatibility-1-21-11, compatibility-26-2]
+    needs: [compatibility-1-21-11, compatibility-26-3]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -52,17 +52,17 @@ jobs:
       - run: gradle clean build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: MiraLoaders_1.21.11-26.2
-          path: build/libs/MiraLoaders_1.21.11-26.2.jar
+          name: ValkyriaLoaders_1.21.11-26.3
+          path: build/libs/ValkyriaLoaders_1.21.11-26.3.jar
           if-no-files-found: error
       - name: Publish release
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="compat-modern-1.21.11-26.2"; JAR="build/libs/MiraLoaders_1.21.11-26.2.jar"
+          TAG="valkyria-modern-1.21.11-26.3"; JAR="build/libs/ValkyriaLoaders_1.21.11-26.3.jar"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$JAR" --clobber
           else
-            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "MiraLoaders v0.2.3" --notes "Fixes spawner regressions from the loader takeover: uncharged loaders are transparent again, legacy zeroed spawner settings are repaired, loader-driven mobs spawn only in block-centred air columns, and native spawners remain authoritative whenever a real player qualifies."
+            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "ValkyriaLoaders v0.2.4" --notes "Fixes spawner regressions from the loader takeover: uncharged loaders are transparent again, legacy zeroed spawner settings are repaired, loader-driven mobs spawn only in block-centred air columns, and native spawners remain authoritative whenever a real player qualifies."
           fi
