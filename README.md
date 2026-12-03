@@ -9,9 +9,9 @@ ValkyriaLoaders provides an admin-issued Beacon item that, once placed and fuele
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraLoaders_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Loaders/releases/download/dev-1.18.2/MiraLoaders_1.18.2.jar) |
-| **Paper 1.21.11–26.3 / modern target** | Java 21 baseline; Paper 26.3 may require Java 25 | `ValkyriaLoaders_1.21.11-26.3.jar` | [Modern release pending CI](https://github.com/FiveSOCE/Valkyria-Loaders/releases) |
+| **Paper 1.21.11–26.3 / modern target** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaLoaders_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Loaders/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaLoaders_1.21.11-26.3.jar) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** The modern Valkyria JAR has passed the Paper 1.21.11 and 26.3 API compilation checks and has been published. The release asset has been verified via GitHub. In-game runtime testing remains outstanding. Paper 1.19–1.21.10 is not verified.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
