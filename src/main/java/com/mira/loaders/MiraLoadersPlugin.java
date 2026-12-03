@@ -98,4 +98,14 @@ public class MiraLoadersPlugin extends JavaPlugin {
     public String color(String text) {
         return ChatColor.translateAlternateColorCodes('&', text == null ? "" : text);
     }
+
+    public void validateSeasonReset(String target, String season) {
+        if (!"LOADERS".equals(target) || season == null || !season.matches("[A-Za-z0-9_-]{1,48}") || !org.bukkit.Bukkit.isPrimaryThread() || !org.bukkit.Bukkit.getOnlinePlayers().isEmpty() || loaderService == null)
+            throw new IllegalStateException("Invalid seasonal reset or active players");
+    }
+
+    public void resetSeasonData(String target, String season) throws Exception {
+        validateSeasonReset(target, season);
+        loaderService.resetSeasonalLoaders();
+    }
 }

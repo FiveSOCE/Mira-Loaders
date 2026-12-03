@@ -242,6 +242,14 @@ public final class LoaderService {
         world.getChunkAt(record.chunkX(), record.chunkZ()).removePluginChunkTicket(plugin);
     }
 
+    public void resetSeasonalLoaders() throws IOException {
+        simulation.shutdown();
+        for (LoaderRecord record : records.values()) removeChunkTicketOnly(record);
+        records.clear();
+        ticketed.clear();
+        new YamlConfiguration().save(dataFile);
+    }
+
     public void save() {
         YamlConfiguration yaml = new YamlConfiguration();
         for (LoaderRecord record : records.values()) {
