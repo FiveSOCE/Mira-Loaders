@@ -11,7 +11,7 @@ ValkyriaLoaders provides an admin-issued Beacon item that, once placed and fuele
 | **Paper 1.18.2** | 17 | `MiraLoaders_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Loaders/releases/download/dev-1.18.2/MiraLoaders_1.18.2.jar) |
 | **Paper 1.21.11–26.3 / modern target** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaLoaders_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Loaders/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaLoaders_1.21.11-26.3.jar) |
 
-**Build status:** The modern Valkyria JAR has passed the Paper 1.21.11 and 26.3 API compilation checks and has been published. The release asset has been verified via GitHub. In-game runtime testing remains outstanding. Paper 1.19–1.21.10 is not verified.
+**Build status:** Modern build passed ([CI run 47095367441](https://github.com/FiveSOCE/Valkyria-Loaders/actions/runs/47095367441), source `3d7a17a`). Published JAR SHA-256: `041d38ad35cc4b7f85197318f80abfceef12f55a98d9fe42b7fc2aefe8f54bf0`. Live integration testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
@@ -160,3 +160,9 @@ loader:
 Item name/lore and the Mira chat prefix are also configurable.
 
 The modern loader retains the historical `miraloaders` spawner-source marker namespace temporarily for compatibility with the current ValkyriaSpawners listener. New loader items use the Valkyria plugin namespace. Runtime tests remain required.
+
+## Seasons integration (modern build)
+
+Clears loader records and releases tickets; physical blocks revert with seasonal worlds.
+
+Use only on a disposable staging server until full integration testing passes.
